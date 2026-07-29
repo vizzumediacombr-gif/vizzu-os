@@ -8,16 +8,18 @@ export class PlaylistMediaService {
   constructor(private readonly supabaseService: SupabaseService) {}
 
   async create(createPlaylistMediaDto: CreatePlaylistMediaDto) {
+    console.log('DTO recebido:', createPlaylistMediaDto);
+  
     const { data, error } = await this.supabaseService
       .getClient()
       .from('playlist_media')
       .insert([createPlaylistMediaDto])
       .select();
-
+  
     if (error) {
       throw new Error(error.message);
     }
-
+  
     return data;
   }
 
